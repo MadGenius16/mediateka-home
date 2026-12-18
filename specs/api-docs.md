@@ -25,8 +25,9 @@ Done when:
 - The description shows the API as it behaves today. Where the behavior and `PRD.md` disagree, the description follows the behavior, and the mismatch is reported to the user.
 - Errors use two shared shapes, each with one example:
   - `{ "message": string }` for 401, 404 and 409;
-  - `{ "message": string, "errors": { "<field>": string[] } }` for 400. The key `body` means a problem with the body as a whole: malformed JSON, an unknown field, an empty `PATCH`.
+  - `{ "message": string, "errors": { "<field>": string[] } }` for 400. The key `body` means a problem with the body as a whole: malformed JSON, a body that is not an object, an empty `PATCH`. An unknown field is reported under its own name (`errors.extra: ["Unrecognized key"]`), as the code does today.
 - A 500 response `{ "message": "Internal server error" }` is described once for the whole API.
+- The JSON body parser runs on every route. Its 400 (malformed JSON), 413 (body over 100 KB) and 415 (unsupported charset or encoding) are listed on each endpoint that takes a body; for the other endpoints the general description says in one sentence that a request with a JSON body can get them.
 - The general description of the API says in one sentence that a request to an unknown route returns 404 `{ "message": "Route not found" }`.
 - `completedAt` is a `date-time` string in UTC, or `null` when the item is not completed. It is read-only: the server sets it. A note says its format may change when the PRD's open question about the completion date is answered. `createdAt` and `updatedAt` use the same `date-time` format.
 - Request examples use the demo user from `README.md`: `demo@example.com` / `password123`.

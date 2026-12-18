@@ -3,6 +3,7 @@
 - `PRD.md`: business rules. Read it before changing how media items or sessions behave, and when a rule in the code looks wrong. When a task touches one of its Open questions, ask instead of choosing.
 - `ROADMAP.md`: planned tasks in priority order. Read it when choosing the next task or before starting one of its items.
 - `specs/`: one spec per feature. Read the feature's spec before building or changing that feature.
+- `docs/openapi.yaml`: the API description served at `/docs`. A change to an endpoint updates `docs/openapi.yaml` in the same change; `npm test` fails when its routes and the app's routes differ.
 
 ## Checks
 
