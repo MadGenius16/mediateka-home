@@ -1,6 +1,7 @@
 ## Docs
 
 - `PRD.md`: business rules. Read it before changing how media items or sessions behave, and when a rule in the code looks wrong. When a task touches one of its Open questions, ask instead of choosing.
+- `ROADMAP.md`: planned tasks in priority order. Read it when choosing the next task or before starting one of its items.
 
 ## Checks
 
