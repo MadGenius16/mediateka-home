@@ -138,7 +138,14 @@ paths:
     get:
       tags: [media]
       summary: List the current user's items
-      description: Newest first, with pages and an optional filter by status.
+      description: >-
+        Newest first, with pages, an optional filter by status and an optional
+        sort by rating. With `sort=rating`, items are ordered by rating in the
+        direction `order` gives; items without a rating always come last, and
+        items with the same rating, like the items without one, are newest
+        first. The filter picks the items, the sort orders them, and the pages
+        cut the ordered result; `totalItems` and `totalPages` do not depend on
+        the sort.
       parameters:
         - name: status
           in: query
@@ -160,6 +167,23 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sort
+          in: query
+          required: false
+          description: The field to sort by. Without it, the list is newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          required: false
+          description: >-
+            The sort direction: `desc` is highest first, `asc` is lowest first.
+            Defaults to `desc` when `sort` is given. Allowed only together with
+            `sort`.
+          schema:
+            type: string
+            enum: [asc, desc]
       responses:
         "200":
           description: One page of items.
@@ -168,7 +192,14 @@ paths:
               schema:
                 $ref: "#/components/schemas/MediaPage"
         "400":
-          $ref: "#/components/responses/ValidationError"
+          description: >-
+            A query parameter is invalid: an unknown `status`, `sort` or `order`
+            value, a `page` or `perPage` out of range, or `order` without
+            `sort`. The field is named in `errors`.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationError"
         "401":
           $ref: "#/components/responses/Unauthorized"
     post:
