@@ -12,7 +12,7 @@ Each user is one person who keeps a personal list of books, movies, series and g
 
 - **Accounts:** register, log in, log out, read the current user.
 - **Media items:** create, read, update part of, and delete an item. Each item has a title, a type, a status, a rating and a completion date.
-- **List:** the user's items, newest first, with pages, an optional filter by status and an optional sort by rating.
+- **List:** the user's items, newest first, with pages, optional filters by status and by type, and an optional sort by rating.
 
 ## Business rules
 
@@ -46,7 +46,14 @@ Each user is one person who keeps a personal list of books, movies, series and g
 - The list can be sorted by rating, highest first or lowest first; highest first when no direction is given.
 - Items without a rating always come last, in both directions.
 - Items with the same rating, and items without a rating, are newest first.
-- Sorting works together with the status filter and the pages, and does not change the item count.
+- Sorting works together with the filters and the pages, and does not change the item count.
+
+### List filters
+
+- The list can be filtered by status and by type, one value each per request.
+- The filters apply together: the list holds items that match all of them.
+- The filters pick the items, the sort orders them, and the pages cut the ordered result. The item count and page count cover only the matching items.
+- An unknown, empty, differently cased or repeated filter value is an error.
 
 ### Accounts and sessions
 
@@ -58,7 +65,7 @@ Each user is one person who keeps a personal list of books, movies, series and g
 ## Open questions
 
 - Is the completion date a moment in time or a calendar date, and in which time zone is it shown?
-- Which other sorting and filters does the list need besides status and the sort by rating (type, completion date, title search)?
+- Which other sorting and filters does the list need besides status, type and the sort by rating (completion date, title search)?
 - Should a session be extended while the user is active, and should there be "log out everywhere"?
 - Is there a limit on items per user?
 - Can a user be logged in on several devices at once? Today each login starts a new session and keeps the old ones.
