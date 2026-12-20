@@ -139,19 +139,28 @@ paths:
       tags: [media]
       summary: List the current user's items
       description: >-
-        Newest first, with pages, an optional filter by status and an optional
-        sort by rating. With `sort=rating`, items are ordered by rating in the
-        direction `order` gives; items without a rating always come last, and
-        items with the same rating, like the items without one, are newest
-        first. The filter picks the items, the sort orders them, and the pages
-        cut the ordered result; `totalItems` and `totalPages` do not depend on
-        the sort.
+        Newest first, with pages, optional filters by status and by type and an
+        optional sort by rating. `status` and `type` apply together: the list
+        holds the items that match both. With `sort=rating`, items are ordered
+        by rating in the direction `order` gives; items without a rating always
+        come last, and items with the same rating, like the items without one,
+        are newest first. The filters pick the items, the sort orders them, and
+        the pages cut the ordered result; `totalItems` and `totalPages` count
+        only the items that match the filters and do not depend on the sort.
       parameters:
         - name: status
           in: query
           required: false
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          required: false
+          description: >-
+            Only the items of this type. One value per request, lowercase only.
+            Without it, the list holds every type.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: page
           in: query
           required: false
@@ -193,9 +202,10 @@ paths:
                 $ref: "#/components/schemas/MediaPage"
         "400":
           description: >-
-            A query parameter is invalid: an unknown `status`, `sort` or `order`
-            value, a `page` or `perPage` out of range, or `order` without
-            `sort`. The field is named in `errors`.
+            A query parameter is invalid: an unknown, empty or repeated
+            `status` or `type` value (values are lowercase only), an unknown
+            `sort` or `order` value, a `page` or `perPage` out of range, or
+            `order` without `sort`. The field is named in `errors`.
           content:
             application/json:
               schema:
